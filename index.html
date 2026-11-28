@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser-based student registration and management dashboard.">
+  <title>Erkab Student Management</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 1.5 8.5 12 14l8.7-4.5V14h2V8.5L12 3Zm-6 9.1V17c0 2.2 2.7 4 6 4s6-1.8 6-4v-4.9l-6 3.1-6-3.1Z"/></svg>
+        </div>
+        <div>
+          <strong>Erkab</strong>
+          <span>Skill Training</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-section="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8v-10h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-section="students">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+          <span>Students</span>
+        </button>
+        <button class="nav-item" type="button" data-section="register">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6Zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>
+          <span>Register Student</span>
+        </button>
+        <button class="nav-item" type="button" data-section="about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h2v-6h-2v6Zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16ZM11 9h2V7h-2v2Z"/></svg>
+          <span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" type="button" data-section="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.37.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.24.09.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="sidebar-profile">
+          <div class="avatar">ES</div>
+          <div><strong>Erkab Skill</strong><span>Administrator</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2Zm0-5h18v-2H3v2Zm0-7v2h18V6H3Z"/></svg>
+        </button>
+        <div class="topbar-heading">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Welcome back! Here is today’s overview.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="current-date" id="currentDate"></span>
+          <button class="primary-button" id="headerRegisterButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"/></svg>
+            Register Student
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-section active" id="dashboardSection" data-page="dashboard">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></div>
+              <div><span>Total Students</span><strong id="totalStudentsStat">0</strong></div>
+              <span class="stat-trend">Registered records</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-8 9v5.5c0 1.38 3.58 3.5 8 3.5s8-2.12 8-3.5V12l-8 4.36L4 12Z"/></svg></div>
+              <div><span>Total Departments</span><strong id="departmentsStat">0</strong></div>
+              <span class="stat-trend">Unique departments</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V8h14v11Zm-7-9h5v5h-5v-5Z"/></svg></div>
+              <div><span>New Registrations</span><strong id="newRegistrationsStat">0</strong></div>
+              <span class="stat-trend">This month</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm5.93 6h-3.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 17.93 8ZM12 4.04c.84 1.06 1.51 2.38 1.92 3.96h-3.84C10.49 6.42 11.16 5.1 12 4.04ZM4.26 14a7.9 7.9 0 0 1 0-4h3.98a16.9 16.9 0 0 0 0 4H4.26Zm1.81 2h3.95a15.65 15.65 0 0 0 1.38 3.56A8.03 8.03 0 0 1 6.07 16Zm3.95-8H6.07a8.03 8.03 0 0 1 5.33-3.56A15.65 15.65 0 0 0 10.02 8ZM12 19.96c-.84-1.06-1.51-2.38-1.92-3.96h3.84c-.41 1.58-1.08 2.9-1.92 3.96ZM14.31 14h-4.62a14.5 14.5 0 0 1 0-4h4.62a14.5 14.5 0 0 1 0 4Zm.09 5.56A15.65 15.65 0 0 0 15.78 16h3.95a8.03 8.03 0 0 1-5.33 3.56ZM15.76 14a16.9 16.9 0 0 0 0-4h3.98a7.9 7.9 0 0 1 0 4h-3.98Z"/></svg></div>
+              <div><span>Active Students</span><strong id="activeStudentsStat">0</strong></div>
+              <span class="stat-trend">Currently active</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-header"><div><h2>Quick Registration</h2><p>Add a new student to the system</p></div></div>
+              <div class="quick-actions">
+                <button class="quick-action" type="button" id="quickRegisterButton">
+                  <span class="quick-icon">+</span>
+                  <span><strong>Register a student</strong><small>Open the registration form</small></span>
+                </button>
+                <button class="quick-action" type="button" id="quickDirectoryButton">
+                  <span class="quick-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+                  </span>
+                  <span><strong>View directory</strong><small>Search and manage records</small></span>
+                </button>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h2>Recent Registrations</h2><p>Latest student records</p></div></div>
+              <div id="recentRegistrations" class="recent-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="studentsSection" data-page="students">
+          <article class="panel directory-panel">
+            <div class="panel-header directory-header">
+              <div><h2>Student Directory</h2><p id="directoryCount">0 registered students</p></div>
+              <button class="secondary-button" type="button" id="directoryAddButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"/></svg>
+                Add Student
+              </button>
+            </div>
+            <div class="filter-bar">
+              <label class="search-field" for="searchInput">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3a6.5 6.5 0 1 0 3.98 11.64L19.85 21 21 19.85l-6.36-6.37A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+                <input type="search" id="searchInput" placeholder="Search name, email or ID">
+              </label>
+              <label for="departmentFilter" class="sr-only">Filter by department</label>
+              <select id="departmentFilter">
+                <option value="">All Departments</option>
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+                <option>Software Engineering</option>
+                <option>Accounting</option>
+                <option>Management</option>
+                <option>Business Administration</option>
+                <option>Other</option>
+              </select>
+              <label for="statusFilter" class="sr-only">Filter by status</label>
+              <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+              </select>
+              <button class="ghost-button" type="button" id="clearFiltersButton">Clear filters</button>
+            </div>
+            <div class="table-wrapper" id="tableWrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Gender</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+              </div>
+              <h3 id="emptyStateTitle">No students yet</h3>
+              <p id="emptyStateMessage">Register your first student to start building the directory.</p>
+              <button class="primary-button" type="button" id="emptyRegisterButton">Register Your First Student</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" id="registerSection" data-page="register">
+          <article class="panel form-panel">
+            <div class="panel-header">
+              <div><h2 id="formHeading">Register Student</h2><p id="formDescription">Enter the student’s information below</p></div>
+              <button class="ghost-button" type="button" id="resetFormButton">Reset form</button>
+            </div>
+            <form id="studentForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="studentId">Student ID</label>
+                  <input type="text" id="studentId" name="studentId" readonly>
+                </div>
+                <div class="form-field">
+                  <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="fullName" name="fullName" placeholder="e.g. Amira Hassan" autocomplete="name">
+                  <small class="field-error" id="fullNameError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="student@example.com" autocomplete="email">
+                  <small class="field-error" id="emailError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="+251 900 000 000" autocomplete="tel">
+                  <small class="field-error" id="phoneError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="gender">Gender <span aria-hidden="true">*</span></label>
+                  <select id="gender" name="gender">
+                    <option value="">Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                  <small class="field-error" id="genderError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="department">Department <span aria-hidden="true">*</span></label>
+                  <select id="department" name="department">
+                    <option value="">Select department</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Software Engineering</option>
+                    <option>Accounting</option>
+                    <option>Management</option>
+                    <option>Business Administration</option>
+                    <option>Other</option>
+                  </select>
+                  <small class="field-error" id="departmentError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="registrationDate">Registration Date <span aria-hidden="true">*</span></label>
+                  <input type="date" id="registrationDate" name="registrationDate">
+                  <small class="field-error" id="registrationDateError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="status">Student Status <span aria-hidden="true">*</span></label>
+                  <select id="status" name="status">
+                    <option value="">Select status</option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                  </select>
+                  <small class="field-error" id="statusError"></small>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="ghost-button" type="button" id="cancelEditButton" hidden>Cancel</button>
+                <button class="primary-button" type="submit" id="submitStudentButton">Register Student</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section class="page-section" id="aboutSection" data-page="about">
+          <article class="panel info-panel">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 1.5 8.5 12 14l8.7-4.5V14h2V8.5L12 3Zm-6 9.1V17c0 2.2 2.7 4 6 4s6-1.8 6-4v-4.9l-6 3.1-6-3.1Z"/></svg>
+            </div>
+            <h2>About This Project</h2>
+            <p>This beginner-friendly Student Registration &amp; Management application is built with HTML5, CSS3 and vanilla JavaScript. It demonstrates semantic page structure, responsive UI design, form validation, DOM manipulation and browser-based persistence.</p>
+            <div class="tech-list">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>LocalStorage</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" id="settingsSection" data-page="settings">
+          <article class="panel settings-panel">
+            <div class="panel-header"><div><h2>Application Information</h2><p>Local demo settings and storage</p></div></div>
+            <div class="settings-row">
+              <div><strong>Storage</strong><p>Student records are saved locally in this browser using LocalStorage.</p></div>
+              <span class="status-badge active">Browser Storage</span>
+            </div>
+            <div class="settings-row">
+              <div><strong>Storage key</strong><p><code>studentManagementData</code></p></div>
+            </div>
+            <div class="settings-row">
+              <div><strong>Local demonstration data</strong><p>Clearing browser data removes all registered records.</p></div>
+              <button class="danger-ghost-button" type="button" id="clearDataButton">Clear All Records</button>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle" hidden>
+    <div class="modal details-modal">
+      <div class="modal-header">
+        <div><span class="modal-eyebrow">Student record</span><h2 id="detailsModalTitle">Student Details</h2></div>
+        <button class="icon-button modal-close" type="button" data-close-modal="detailsModal" aria-label="Close student details">&times;</button>
+      </div>
+      <div class="modal-body" id="studentDetails"></div>
+      <div class="modal-footer">
+        <button class="secondary-button" type="button" data-close-modal="detailsModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalMessage" hidden>
+    <div class="modal confirm-modal">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <h2 id="confirmModalTitle">Delete Student</h2>
+      <p id="confirmModalMessage">This action is permanent for this local demonstration.</p>
+      <div class="modal-footer">
+        <button class="secondary-button" type="button" id="cancelConfirmButton">Cancel</button>
+        <button class="danger-button" type="button" id="confirmActionButton">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
